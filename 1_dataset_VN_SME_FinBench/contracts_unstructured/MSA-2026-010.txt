@@ -1,0 +1,8 @@
+MASTER SERVICE & SUPPLY AGREEMENT
+Contract Reference: MSA-2026-010
+Buyer: Cong ty TNHH Thiet bi Cong nghiep Viet_0010 (Tax ID: 786245921-3)
+CRM Reference: CUST-CRM-0010
+1. Maximum autonomous discount without executive override: 5.0%.
+2. Minimum IFRS-15 certified net profit margin floor: 12.0%.
+3. Expedited shipping surcharges must be deducted from order net margin.
+4. Late delivery penalty: 2.20% per delayed shipment.

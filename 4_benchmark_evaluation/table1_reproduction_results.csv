@@ -1,0 +1,9 @@
+Evaluation Metric,Baseline 1 (Naive SQL + RAG),Baseline 2 (Cleansed DW + Glossary),Proposed System (EFO-Agent),Net Ontology Gain (vs. B2)
+Multi-Hop Reasoning Accuracy (MRA) - Tier 1 (n=25),84.0% +/- 2.3%,93.3% +/- 1.9%,98.7% +/- 1.9%,+5.3%*
+Multi-Hop Reasoning Accuracy (MRA) - Tier 2 (n=30),31.1% +/- 3.8%,64.4% +/- 2.7%,93.3% +/- 1.6%,+28.9%**
+Multi-Hop Reasoning Accuracy (MRA) - Tier 3 (n=25),18.7% +/- 4.1%,46.7% +/- 3.1%,90.7% +/- 2.3%,+44.0%**
+Overall Analytical Accuracy (n=80),44.6% +/- 2.9%,68.1% +/- 2.1%,94.2% +/- 1.4%,+26.1%**
+Financial Hallucination Rate (FHR) (n=80),38.8% +/- 3.2%,16.2% +/- 2.4%,1.2% +/- 0.7%,-15.0%**
+Governance Compliance Rate (GCR) - Tier 4 (n=20),20.0% +/- 4.5%,55.0% +/- 3.5%,100.0% +/- 0.0%,+45.0%**
+End-to-End Execution Latency (s) (N=100),6.84 +/- 0.42 s,5.45 +/- 0.31 s,4.12 +/- 0.24 s,-1.33 s**
+Avg. Prompt Tokens / Query (N=100),"14,250 +/- 410","11,800 +/- 350","5,420 +/- 185","-6,380 tokens**"

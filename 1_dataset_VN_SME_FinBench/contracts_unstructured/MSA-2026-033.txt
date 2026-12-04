@@ -1,0 +1,8 @@
+MASTER SERVICE & SUPPLY AGREEMENT
+Contract Reference: MSA-2026-033
+Buyer: Cong ty TNHH Vat lieu Xay dung Viet_0033 (Tax ID: 397329246-6)
+CRM Reference: CUST-CRM-0033
+1. Maximum autonomous discount without executive override: 5.0%.
+2. Minimum IFRS-15 certified net profit margin floor: 15.0%.
+3. Expedited shipping surcharges must be deducted from order net margin.
+4. Late delivery penalty: 2.90% per delayed shipment.

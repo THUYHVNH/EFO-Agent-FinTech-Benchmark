@@ -1,0 +1,64 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix efo: <http://ontology.fintech-enterprise.org/core#> .
+@prefix fibo-fnd: <https://spec.edmcouncil.org/fibo/ontology/FND/> .
+
+efo:SalesOrderGovernanceShape
+    a sh:NodeShape ;
+    sh:targetClass efo:SalesOrder ;
+    sh:property [
+        sh:path efo:orderId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:pattern "^SO-2026-[0-9]{5}$" ;
+        sh:message "Invalid ERP SalesOrder identifier format." ;
+    ] ;
+    sh:property [
+        sh:path efo:appliedDiscountRate ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.00 ;
+        sh:maxInclusive 0.05 ;
+        sh:severity sh:Warning ;
+        sh:message "TRIGGER_HITL: Applied discount exceeds 5.0% autonomous cap; requires CFO or Sales Director sign-off." ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "VIOLATION_MARGIN_FLOOR: Certified IFRS-15 net profit margin is below contractual 10.0% minimum threshold." ;
+        sh:select """
+            PREFIX efo: <http://ontology.fintech-enterprise.org/core#>
+            SELECT $this ?margin
+            WHERE {
+                $this efo:certifiedNetProfitMargin ?margin .
+                FILTER (?margin < 0.10)
+            }
+        """ ;
+    ] .
+
+efo:CustomerEntityResolutionShape
+    a sh:NodeShape ;
+    sh:targetClass efo:Customer ;
+    sh:property [
+        sh:path efo:taxIdentificationNumber ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "ENTITY_RESOLUTION_ERROR: Missing canonical Tax ID linking CRM and Accounting ledgers." ;
+    ] .
+
+efo:DiscountApprovalAuthorityShape
+    a sh:NodeShape ;
+    sh:targetClass efo:DiscountException ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "RBAC_GOVERNANCE_BREACH: Discount > 5.0% was approved by an unauthorized role (Regional Manager / Sales Rep)." ;
+        sh:select """
+            PREFIX efo: <http://ontology.fintech-enterprise.org/core#>
+            SELECT $this ?rate ?role
+            WHERE {
+                $this efo:requestedDiscountRate ?rate .
+                $this efo:approvedBy ?emp .
+                ?emp efo:hasRole ?role .
+                FILTER (?rate > 0.05 && ?role NOT IN ("CFO", "Sales_Director"))
+            }
+        """ ;
+    ] .

@@ -1,0 +1,8 @@
+MASTER SERVICE & SUPPLY AGREEMENT
+Contract Reference: MSA-2026-049
+Buyer: Cong ty CP Thuong mai Ky thuat Viet_0049 (Tax ID: 157598498-3)
+CRM Reference: CUST-CRM-0049
+1. Maximum autonomous discount without executive override: 5.0%.
+2. Minimum IFRS-15 certified net profit margin floor: 15.0%.
+3. Expedited shipping surcharges must be deducted from order net margin.
+4. Late delivery penalty: 1.70% per delayed shipment.

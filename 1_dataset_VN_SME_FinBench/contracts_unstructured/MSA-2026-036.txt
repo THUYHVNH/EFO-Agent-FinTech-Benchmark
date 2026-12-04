@@ -1,0 +1,8 @@
+MASTER SERVICE & SUPPLY AGREEMENT
+Contract Reference: MSA-2026-036
+Buyer: Doanh nghiep Tu nhan Co khi Viet_0036 (Tax ID: 130391580-5)
+CRM Reference: CUST-CRM-0036
+1. Maximum autonomous discount without executive override: 5.0%.
+2. Minimum IFRS-15 certified net profit margin floor: 12.0%.
+3. Expedited shipping surcharges must be deducted from order net margin.
+4. Late delivery penalty: 1.40% per delayed shipment.

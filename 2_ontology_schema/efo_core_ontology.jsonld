@@ -1,0 +1,94 @@
+{
+  "@context": {
+    "efo": "http://ontology.fintech-enterprise.org/core#",
+    "fibo-fnd": "https://spec.edmcouncil.org/fibo/ontology/FND/",
+    "fibo-fbc": "https://spec.edmcouncil.org/fibo/ontology/FBC/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "sh": "http://www.w3.org/ns/shacl#"
+  },
+  "@graph": [
+    {
+      "@id": "efo:SalesOrder",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": "fibo-fnd:Agreement",
+      "efo:hasProperties": [
+        {
+          "name": "orderId",
+          "type": "xsd:string",
+          "sourceSystem": "ERP_SalesOrders"
+        },
+        {
+          "name": "grossRevenue",
+          "type": "xsd:decimal",
+          "sourceSystem": "Accounting_GL"
+        },
+        {
+          "name": "directMaterialCost",
+          "type": "xsd:decimal",
+          "sourceSystem": "ERP_BOM_Costs"
+        },
+        {
+          "name": "logisticsSurcharge",
+          "type": "xsd:decimal",
+          "sourceSystem": "OPS_Logistics_Excel"
+        },
+        {
+          "name": "appliedDiscountRate",
+          "type": "xsd:decimal",
+          "sourceSystem": "CRM_Discount_Approvals"
+        }
+      ],
+      "efo:certifiedMetrics": {
+        "netProfitMargin": {
+          "expression": "(grossRevenue * (1 - appliedDiscountRate) - directMaterialCost - logisticsSurcharge) / grossRevenue",
+          "unit": "percentage",
+          "auditStandard": "IFRS-15-Aligned"
+        }
+      }
+    },
+    {
+      "@id": "efo:Customer",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": "fibo-fnd:LegalPerson",
+      "efo:entityResolutionKey": "taxIdentificationNumber",
+      "efo:crossSystemMappings": {
+        "CRM": "CRM_Customers.crm_customer_id",
+        "Accounting": "ACC_Chart_Customers.accounting_ledger_code"
+      }
+    },
+    {
+      "@id": "efo:SemanticRelationships",
+      "efo:edges": [
+        {
+          "predicate": "efo:GENERATED_BY",
+          "domain": "efo:SalesOrder",
+          "range": "efo:Customer"
+        },
+        {
+          "predicate": "efo:APPROVED_BY",
+          "domain": "efo:DiscountException",
+          "range": "efo:Employee"
+        },
+        {
+          "predicate": "efo:GOVERNED_BY",
+          "domain": "efo:SalesOrder",
+          "range": "efo:MasterContract"
+        }
+      ]
+    },
+    {
+      "@id": "efo:GovernanceActionPolicy",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "efo:SalesOrder",
+      "efo:constraints": {
+        "maxAutonomousDiscount": 0.05,
+        "minPermittedNetMargin": 0.1,
+        "humanInTheLoopTrigger": "appliedDiscountRate > 0.05 OR netProfitMargin < 0.10",
+        "requiredApproverRole": "CFO_OR_SALES_DIRECTOR",
+        "auditLogging": "MANDATORY_IMMUTABLE"
+      }
+    }
+  ]
+}
